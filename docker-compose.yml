@@ -1,0 +1,21 @@
+version: "3.8"
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: nvr
+      POSTGRES_PASSWORD: nvrpass
+      POSTGRES_DB: nvrdb
+    volumes:
+      - db_data:/var/lib/postgresql/data
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://nvr:nvrpass@db:5432/nvrdb
+      SECRET_KEY: change_this_to_a_random_secret
+    depends_on:
+      - db
+volumes:
+  db_data:
